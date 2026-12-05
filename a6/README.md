@@ -456,7 +456,7 @@ this reads k = 1 as int so the entire thing is int. But that doesn't work becaus
 
 - [X] Every `ANSWER` block has an answer in it. An unanswered block reads as
       skipped work under **Completeness**.
-- [ ] Question 1(c) has all three pieces for **both** programs.
+- [X] Question 1(c) has all three pieces for **both** programs.
 - [X] `FOR/python/spec.plcc` has your `evalType` from Question 2(b), **not**
       the broken one from (c), and `python3 check.py` passes.
 
