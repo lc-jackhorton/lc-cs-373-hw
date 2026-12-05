@@ -126,7 +126,73 @@ For (3), say why the two branches of the `if` have the same type.
 ### ANSWER — (a)
 
 ```
-Replace this line with your answer.
+—--------------------
+
+(1)  proc(f : [ int => bool ], n : int) : int if .f(n) then n else 0
+
+| Prediction |
+proc takes in a function with parameters int and translates that to a bool, proc also takes in n which must be a int
+
+The whole thing is then returned as a int
+Then the if function is evaluated when proc is called
+
+| Output |
+a1:[[int=>bool],int=>int]
+The function takes in int and returns int also the function takes in a function that takes in int and returns bool. 
+—--------------------
+
+(2)  .proc(n : int) : [ int => int ] proc(m : int) : int +(n, m) (3)
+
+| Prediction |
+Evaluates a proc that takes in int and outputs an int, n is an int fed into proc. 
+proc m is defined in this evaluation as a function which takes in m as an input int and outputs int and adds n to m
+
+I believe this is a type error since the second proc doesn't know whether n is a int
+
+| Output |
+a2:[int=>int]
+The function takes in int and returns int
+I guess when first proc says n is a int the program now knows that
+—--------------------
+
+(3)  let f = proc(x : int) : bool zero?(x) in if true then f else proc(n : int) : bool true
+
+| Prediction |
+In the environment
+f is a function that takes in x as a int and outputs a boolean, it then asks is x zero and returns true or false as a result
+
+Then the evaluation is saying if true then run f, else define a function that takes in n as an int and returns a bool, where that bool is always true.
+
+Both f and the other proc must return bools thus they have the same output type regardless of if
+
+| Output |
+a3:[int=>bool]
+The function takes in int and returns a bool
+
+—--------------------
+
+(4)  let f = proc(x : int) : bool zero?(x) in +(1, .f(0))
+
+| Prediction |
+Creates an environment
+f is a function that takes in int input and returns bool output, asks if x is 0 
+
+This function is run for +(1, .f(0))
+x is 0 but because it must be returned as a bool I don't think zero? will like it so I think this is a type error because the program expects an int for zero? but returns a bool.
+
+| Output |
+type mismatch: bool != int
+—--------------------
+
+(5)  proc(g : [ int => int ]) : int g
+
+| Prediction |
+This is a function that returns int. This function takes in a function which takes in int and returns int
+
+This proc returns that function, which is a type error because it's suppose to return int as a type but it's returning [int => int] as a type
+
+| Output |
+type mismatch: [int=>int] != int
 ```
 
 **(b)** In `REF`, this procedure takes two procedures and returns their
