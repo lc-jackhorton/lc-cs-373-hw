@@ -378,7 +378,34 @@ decides each one.
 ### ANSWER — (b)
 
 ```
-Replace this line with your answer.
+FOR <SYMBOL> EQUALS <Exp:loExp> TO <Exp:hiExp> DO <Exp:bodyExp>
+
+(1)  let i = true in for i = 1 to i do 3
+i is made a bool
+i is the high exp
+This errors
+
+| Result |
+type mismatch: bool != int
+
+
+(2)  for i = 1 to 0 do add1(true)
+0 is made a int for high exp
+i is made a int for low exp
+add1 can't add to a bool
+
+| Result |
+type mismatch: bool != int
+
+
+(3)  add1(for i = 1 to 3 do zero?(i))
+3 is made a int for high exp
+i is made a int for low exp
+zero? takes a int and turns it to a bool
+There are 4 expressions that get evaluated
+
+| Result | 
+4
 ```
 
 **(c)** Now break it on purpose. Change your `evalType` so that the type of
