@@ -247,7 +247,39 @@ For **each** one:
 ### ANSWER — (c)
 
 ```
-Replace this line with your answer.
+| Predictions |
+let d = 0 in if zero?(d) then 3 else .d(1)
+zero doesn't know if d is a int or a bool so I think around when d is read in the parentheses there will be an error
+
+let x = 3 in { set x = zero?(x) ; 4 }
+zero doesn't know if d is a int or a bool so I think around x there will be a error
+
+
+| Results |
+define a8 = let d = 0 in if zero?(d) then 3 else .d(1)
+int: attempt to apply a non-procedure
+I think this is failing at .d , I'm surprised it made it that far
+
+define a9 = let x = 3 in { set x = zero?(x) ; 4 }
+type mismatch: bool != int
+At the time I thought this failed around the x but when I looked at the code, x should be a lit so I think it actually fails at set
+
+| What line fails |
+I think the checks are where this fails
+
+For the first one that's
+declaredReturnType.checkEquals(expType)
+
+And for the second one that's
+varType.checkEquals(expType)
+
+
+| evalType that fails for each |
+The proc one fails because
+declaredReturnType.checkEquals(expType)   checks the self type, which is an int type and says, is that an exp type, which it isn't. d is a lit type because d = 0 looks at the evalType for lits since 0 is a lit and vars get their type from what they're referencing
+
+
+The other one fails because SetExp is checking for the var type to be equal to the expression. I think the var type is x and the expression is the zero?(x). SetExp thinks x should be an int because we said x = 3 and 3 is a literal. zero?(x) however returns a bool so SetExp has a mismatch from the Var and the expression.
 ```
 
 
