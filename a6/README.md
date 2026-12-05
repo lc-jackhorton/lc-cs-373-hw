@@ -325,7 +325,19 @@ expressions is typed, and what the type of the whole loop is.
 ### ANSWER — (a)
 
 ```
-Replace this line with your answer.
+<Exp:ForExp> ::= FOR <SYMBOL> EQUALS <Exp:loExp> TO <Exp:hiExp> DO <Exp:bodyExp>
+
+There's three expressions, 
+ lo = self.loExp.eval(env).intVal().val
+ hi = self.hiExp.eval(env).intVal().val
+
+lo and hi are done in int
+
+I think this is saying the body can be any type but value references must be int
+bindings = Bindings([self.symbol], [ValRef(IntVal(i))])
+self.bodyExp.eval(env.extendEnvRef(bindings))
+
+This ForExp returns a IntVal
 ```
 
 **(b)** In the `ForExp` section of `FOR/python/spec.plcc`, replace the line
