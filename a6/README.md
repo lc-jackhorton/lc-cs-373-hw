@@ -429,7 +429,27 @@ submit should pass all of them.
 ### ANSWER — (c)
 
 ```
-Replace this line with your answer.
+| Result |
+type mismatch: int != bool
+
+| Analysis | 
+if for i = 1 to 0 do zero?(i) then 1 else 2
+the low is i =1
+the high is 0
+the body is zero?(i) a boolean
+The rest of it is ints which don't match the bool this is why it errors
+
+I think this error only happens once the problem runs and is evaluated
+
+This is not strongly statically typed because the typing gets ambiguous and isn't exactly what you write in the program.
+
+
+For my example test I picked
+FAIL  accepts  [Nesting]  +(1, for j = 1 to 2 do for k = 1 to j do <?(j, k))
+        expected: 3
+        got:      type mismatch: bool != int
+
+this reads k = 1 as int so the entire thing is int. But that doesn't work because comparing whether j is less than k should return a bool.
 ```
 
 ## Before you run `save`
