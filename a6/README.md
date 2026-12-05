@@ -217,7 +217,16 @@ let c = COMPOSE in ..c(proc(n : int) : bool zero?(n), proc(n : int) : int sub1(n
 ### ANSWER — (b)
 
 ```
-Replace this line with your answer.
+| Rewrite |
+proc(f : [ int => bool ], g : [ int => int ] ) : [ int => bool ]  proc(x : int) : bool .f(.g(x))
+
+| Type |
+[[int=>bool],[int=>int]=>[int=>bool]]
+
+| Returns |
+Returns true
+let c = proc(f : [ int => bool ], g : [ int => int ] ) : [ int => bool ]  proc(x : int) : bool .f(.g(x))
+in ..c(proc(n : int) : bool zero?(n), proc(n : int) : int sub1(n))(1)
 ```
 
 **(c)** `TYPE1` rejects both of these. Without type checking, the first would
