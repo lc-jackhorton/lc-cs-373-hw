@@ -138,7 +138,70 @@ number but `<a>balance` and `<s>balance` do not.
 ### ANSWER — Question 1
 
 ```
-Replace this line with your answer.
+############
+# question 1a #
+############
+—--
+.<a>deposit(20)
+CORRECT | Runs method deposit of a, a is a subclass of new Account. Deposit takes the balance plus the input. Balance is initialized as 100 when a new Account is initialized.
+
+RESULT | 120
+
+<a>balance
+CORRECT | Prints what the balance is, it is 120 due to 100 initial and 20 deposit
+
+RESULT | 120
+
+—--
+
+<s>balance
+CORRECT | Prints what the balance is, it is 50 since savings is extended from account so it has the same class logic as Account but different variable storage, thus the balance is initialized as 50 and the balance returned is 50
+
+RESULT | 50
+
+—--
+
+<Account>opened
+CORRECT | opened is static so any changes to it will be global, whenever init is run, opened is added 1 globally, so I think Account opened returns 2 since init is run twice
+
+RESULT | 2
+
+—--
+
+<s>opened
+CORRECT | opened is static so any changes to it will be global, whenever init is run, opened is added 1 globally, so I think Account opened returns 2 since init is run twice
+
+RESULT | 2
+
+—--
+
+.<a>report()
+CORRECT | a never has method fee called before, thus when report method is called  it returns the balance 120 minus 5 because the fee method of self gets called and self is a in this case.
+
+RESULT | 115
+
+—--
+
+.<s>report()
+CORRECT | s never has method fee called before, thus when report method is called  it returns its own balance 50 minus 0 because the fee method of self gets called and self is s in this case.
+
+—--
+
+############
+# question 1b #
+############
+
+The reason why s opened and Account opened print the same number but a balance and s balance do not is because opened is a static while balance is a field.
+
+Statics are global and read/modified globally by all classes/subclasses.
+Fields are specific to a class or subclass using that field. They're read/modified locally unless the field being asked about is missing, in which case the program ascends the class tree to find that field.
+
+############
+# question 1c #
+############
+report calls .self fee() Why do .a report() and .s report() subtract different fees, when report is written only once?
+
+This is because of the self that a fee is being run on. Self for a looks at the fee method in a, while self in s looks at the fee method in s.
 ```
 
 
@@ -160,7 +223,63 @@ stops. For example: "`<Square>sides` starts in `Square`'s statics and finds
 ### ANSWER — Question 2
 
 ```
-Replace this line with your answer.
+##################
+# question 2a and 2b #
+##################
+—-
+<Square>unit 
+CORRECT | I think this prints 7 for base because Square can only look upwards to shape not downward to Triangle's environment. Square has no base unit. So it's just  going to use the globally defined base = 7. 
+
+RESULT | 7
+—-
+
+<Square>radius set 
+CORRECT | I think this results in no binding because radius is only defined in Circle and Square can't look laterally to Square only upward to Shape.
+
+RESULT | no binding for radius
+—-
+
+<Square>unit = 10 
+WRONG | I think this will change unit = 10 globally and then just return the variable unit
+
+RESULT | This prints 10 because it's changing unit to 10
+
+—-
+
+<Shape>unit 
+CORRECT | Returns 10 because that's globally what static unit has been changed to from the previous question
+
+RESULT | 10
+
+—-
+
+<Triangle>size 
+WRONG | I think that in this case the base will be different then the globally defined one so the base 3 gets set to size and this returns the size which is 3
+
+RESULT | 7, turns out define makes it so base cannot be messed with even in a let base = 3 environment
+
+—-
+
+
+<new Square>sides 
+CORRECT | This creates a new Square class, that new square class that relies on the static sides, sides has been modified from the Shape class's sides = 0 when the Square class is defined since square class has sides = 4, however Triangle's static sides won't be used because it's in the let. The result will be 4 therefore.
+
+RESULT | 4
+
+—-
+
+.<new Square>getColor() 
+CORRECT | getColor as a method is not defined in Square so Square looks upwards to Shape, in shape getColor is defined as shape's color not the self color, so the result will be no binding for color.
+
+RESULT | no binding for color
+
+—-
+
+############
+# question 2c #
+############
+
+I think this is because base is defined, and you can't modify a define
 ```
 
 
