@@ -303,7 +303,152 @@ the two need different reserved words.
 ### ANSWER — Question 3
 
 ```
-Replace this line with your answer.
+############
+# question 3 #
+############
+
+—---
+q3a 
+—---
+
+Prints
+A
+B
+1
+
+Prediction
+A
+B
+0
+
+Result
+Same as prediction
+
+Explained
+Static y = x refers to the x within extended B class and not the x within the A class, calling b of y then returns the x which is within B class
+
+
+—---
+q3b 
+—---
+
+Prints
+A
+B
+10
+
+Prediction
+A
+B
+6
+
+Result
+Same as prediction
+
+Explained
+proc(x) makes it so the x in the procs are referring to the x imputed into the proc rather than the class, doing myclass fixes this so that the x can now refer to the x in the class that proc is running in rather than the x in proc
+
+—---
+q3c 
+—---
+
+
+Prints
+B
+C
+c
+9
+nil
+3
+
+Prediction
+B
+C
+c
+9
+9
+3
+
+Result
+Same as prediction
+
+Explained
+We want the code to when method foo is called to change what the field x is for the object B so that object c inherits this. However set x = x is changing the x within the proc not the x field for object B so instead using set this x = x makes it so the x inside the object is changed. What's nice about "this" is that it runs from the class where the foo method is located.
+
+—---
+q3d 
+—---
+
+Prints
+B
+C
+c
+9
+nil
+3
+
+Prediction
+B
+C
+c
+9
+3
+3
+
+Result
+Same as prediction
+
+Explained
+We want the code to when method foo is called to change what the field x is for object c. However set x = x is changing the x within the proc not the x field for object B so instead using set self x = x makes it so the x inside the object currently selected is changed. What's nice about "self" is that it runs from the object called.
+
+—---
+q3e
+—---
+
+
+Prints
+A
+B
+10
+
+
+Prediction
+A
+B
+9
+
+
+Result
+Same as prediction
+
+Explained
+Using "super" before the method makes it instead go to the method at the higher level parent object. This lets us use the foo which multiplies the x = 3 together to get 9 instead of the foo in the lower class which does 5 + 5 = 10.
+
+
+—---
+q3f
+—---
+
+
+Prints
+x
+A
+B
+2
+
+
+Prediction
+x
+A
+B
+12
+
+
+Result
+Same as prediction
+
+Explained
+I think !@ is telling the program to look not at where the x currently is but rather at the x that first started in the environment. The original function foo would run using the static x instead which results in 1.
 ```
 
 
