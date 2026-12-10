@@ -505,15 +505,51 @@ line you wrote, predict what the last five lines print now, and run it.
 ### ANSWER — (b)
 
 ```
-Replace this line with your answer.
+############
+# question 4b #
+############
+Predictions | these are all correct
+50
+100
+60
+20
+60
+
+—-----------
+Reasoning
+—-----------
+ d rate() 
+Starts from Director then looks at the rate method of Director which is d's first level class. I predict this is 50 the rate of Director.
+
+. d pay(2)
+Starts from Director then looks for a pay method, there isn't one so it looks up to Manager, no pay method in that so it looks above to the employee. Pay says to take the input and multiply it by the rate. The input is 2 and the rate is self which is the Director rate of 50. Predicted result 100.
+
+. d double()
+Starts from Director. double looks in Director for the method double, finds nothing, looks up a level at Manager, finds double method runs that from the perspective of Manager due to the "this" in method which means its asking for what the method of rate is in Manager level. This returns 30 which gets multiplied by 2. I think this is 60.
+
+. d doubleUp()
+Starts from Director. doubleUp looks in Director for the method double, finds nothing, looks up a level at Manager, finds doubleUp method runs that from the perspective of Employee due to the "super" in method which means its asking for what the method of rate is in the above Employee level. This is the exact same, 20 is the result because 2 times 10.
+
+. m pay(2)
+This starts at Manager and looks for the method pay, can't find it so it looks up to Employee for the method pay. Pay says to take the input and multiply it by the rate. The input is 2 and the rate is the method from the perspective of Manager so that's 30. 30 times 2 is 60.
+
+
+—------------
+Answer to last part
+—------------
+
+double is written in Manager and calls rate through this. Why does .<d>double() not use Director's rate?
+
+
+This is because this runs from the perspective of where the method is running.
 ```
 
 ## Before you run `save`
 
-- [ ] Every `ANSWER` block has an answer in it. An unanswered block reads as
+- [X] Every `ANSWER` block has an answer in it. An unanswered block reads as
       skipped work under **Completeness**.
-- [ ] Question 3 covers all six files, each with its four pieces.
-- [ ] `q3a.obj` to `q3f.obj` and `q4.obj` have your changes in them.
+- [X] Question 3 covers all six files, each with its four pieces.
+- [X] `q3a.obj` to `q3f.obj` and `q4.obj` have your changes in them.
 
 `plcc-ng/` directories are build caches. Leaving them in place costs you
 nothing.
