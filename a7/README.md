@@ -465,7 +465,33 @@ starts in, and which class's `rate` it finds.
 ### ANSWER — (a)
 
 ```
-Replace this line with your answer.
+############
+# question 4a #
+############
+
+
+Predict
+50
+20
+60
+20
+20
+
+Reasoning
+ d rate() 
+Starts from Director then looks at the rate method of Director which is d's first level class
+
+. d pay(2)
+Starts from Director then looks for a pay method, there isn't one so it looks up to Manager, no pay method in that so it looks above to the employee. Pay says to take the input and multiply it by the rate. The input is 2 and the rate is the method from the perspective of employee so that's 10. 10 times 2 is 20.
+
+. d double()
+Starts from Director. double looks in Director for the method double, finds nothing, looks up a level at Manager, finds double method runs that from the perspective of Manager due to the "this" in method which means its asking for what the method of rate is in Manager level. This returns 30 which gets multiplied by 2.
+
+. d doubleUp()
+Starts from Director. doubleUp looks in Director for the method double, finds nothing, looks up a level at Manager, finds doubleUp method runs that from the perspective of Employee due to the "super" in method which means its asking for what the method of rate is in the above Employee level. This returns 10 which gets multiplied by 2.
+
+. m pay(2)
+This starts at Manager and looks for the method pay, can't find it so it looks up to Employee for the method pay. Pay says to take the input and multiply it by the rate. The input is 2 and the rate is the method from the perspective of employee so that's 10. 10 times 2 is 20.
 ```
 
 **(b)** Change only the body of `pay`, as its comment says, so that `pay`
